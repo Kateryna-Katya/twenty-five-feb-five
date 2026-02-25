@@ -13,174 +13,159 @@ $domainTitle = ucwords(str_replace('-', ' ', $domainSlug));
 ?>
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <?= $domainTitle ?> — Экспертный консалтинг и стратегии роста
-    </title>
-<link rel="icon"
-    href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23635BFF;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%230A2540;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 16H9L12 6L18 26L21 16H28' stroke='url(%23grad)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='16' r='3' fill='%23635BFF' /%3E%3C/svg%3E"
-    type="image/svg+xml">
-
+    <title><?= $domainTitle ?> — Карьерный апгрейд и инновационные стратегии роста</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%23FF7043'/><stop offset='100%' style='stop-color:%237E57C2'/></linearGradient></defs><rect x='4' y='18' width='6' height='10' rx='2' fill='url(%23g)'/><rect x='13' y='12' width='6' height='16' rx='2' fill='url(%23g)'/><rect x='22' y='4' width='6' height='24' rx='2' fill='url(%23g)'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Manrope:wght@500;800&display=swap"
-        rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+
+    <canvas id="hero-canvas"></canvas>
 
     <header class="header">
         <div class="container header__container">
             <a href="./#hero" class="logo">
-                <span class="logo__icon"></span>
-                <span class="logo__text">
-                    <?= $domainTitle ?>
-                </span>
+                <span class="logo__dot"></span>
+                <span class="logo__text"><?= $domainTitle ?></span>
             </a>
-
-            <nav class="nav">
+            
+            <nav class="nav" id="main-nav">
                 <ul class="nav__list">
                     <li><a href="./#hero" class="nav__link">Главная</a></li>
                     <li><a href="./#strategies" class="nav__link">Стратегии</a></li>
-                    <li><a href="./#expertise" class="nav__link">Экспертиза</a></li>
-                    <li><a href="./#insights" class="nav__link">Инсайты</a></li>
-                    <li><a href="./#reviews" class="nav__link">Отзывы</a></li>
+                    <li><a href="./#ai-tools" class="nav__link">AI-Инструменты</a></li>
+                    <li><a href="./#mentoring" class="nav__link">Менторинг</a></li>
+                    <li><a href="./#blog" class="nav__link">Блог</a></li>
                 </ul>
             </nav>
 
-            <a href="./#contact" class="btn btn--outline header__cta">Связаться</a>
-
-            <button class="burger" aria-label="Menu">
-                <span></span>
-            </button>
+            <div class="header__actions">
+                <a href="./#contact" class="btn btn--primary">Связаться</a>
+                <button class="burger" id="burger-menu" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </header>
 
-<main>
+    <main class="legal-page">
     <section class="pages">
         <div class="container">
-            <h1>Политика использования файлов cookie</h1>
+            <div class="hero__badge">
+                <span class="hero__badge-dot"></span>
+                Legal Documents
+            </div>
+            
+            <h1 class="section-title">Политика использования <span class="text-gradient">файлов cookie</span></h1>
 
-            <p>
-                Добро пожаловать на <strong><?= $domainTitle ?></strong>! Чтобы улучшить ваш опыт
-                взаимодействия с нашим сайтом, обеспечить его корректную работу и
-                анализировать активность пользователей, мы используем файлы cookie и
-                схожие технологии. Настоящая политика подробно объясняет, какие
-                именно технологии мы применяем, для каких целей, и как вы можете ими
-                управлять.
-            </p>
+            <div class="legal-content">
+                <p class="lead-text">
+                    Добро пожаловать на <strong><?= $domainTitle ?></strong>! Чтобы улучшить ваш опыт
+                    взаимодействия с нашим сайтом, обеспечить его корректную работу и
+                    анализировать активность пользователей, мы используем файлы cookie и
+                    схожие технологии.
+                </p>
 
-            <h2>Что такое файлы cookie?</h2>
-            <p>
-                Файл cookie — это небольшой фрагмент данных (текстовый файл),
-                который веб-сайт сохраняет на вашем устройстве (компьютере, планшете
-                или смартфоне), когда вы его посещаете. Это позволяет платформе 
-                <strong><?= $domainTitle ?></strong> "помнить" ваши действия и предпочтения 
-                (например, логин, язык, настройки региона Германия и другие параметры) 
-                в течение определенного времени, чтобы вам не приходилось вводить их 
-                повторно при каждом визите.
-            </p>
+                <h2>Что такое файлы cookie?</h2>
+                <p>
+                    Файл cookie — это небольшой фрагмент данных (текстовый файл),
+                    который веб-сайт сохраняет на вашем устройстве, когда вы его посещаете. 
+                    Это позволяет платформе <strong><?= $domainTitle ?></strong> «помнить» ваши действия и предпочтения 
+                    (например, настройки региона Англия, язык и параметры навигации) 
+                    в течение определенного времени.
+                </p>
 
-            <h2>Какие типы файлов cookie мы используем?</h2>
-            <p>
-                Мы классифицируем файлы cookie, используемые на сайте <strong><?= $fullDomain ?></strong>, по
-                следующим категориям:
-            </p>
-            <ul>
-                <li>
-                    <strong>Строго необходимые файлы cookie:</strong> Эти файлы
-                    критически важны для функционирования сайта. Они позволяют вам
-                    перемещаться по страницам <strong><?= $domainTitle ?></strong> и использовать его базовые возможности. 
-                </li>
-                <li>
-                    <strong>Аналитические и производительные файлы cookie:</strong>
-                    Эти файлы собирают анонимную информацию о том, как посетители
-                    используют наш сайт, помогая нам улучшать контент нашего блога.
-                </li>
-                <li>
-                    <strong>Функциональные файлы cookie:</strong> Эти файлы позволяют
-                    сайту запоминать ваш выбор для предоставления более
-                    персонализированного опыта в рамках консалтинговых услуг.
-                </li>
-                <li>
-                    <strong>Рекламные (маркетинговые) файлы cookie:</strong> Эти файлы
-                    используются для доставки объявлений, соответствующих вашим интересам.
-                </li>
-            </ul>
+                <h2>Какие типы файлов cookie мы используем?</h2>
+                <p>
+                    Мы классифицируем файлы cookie на сайте <strong><?= $fullDomain ?></strong> по следующим категориям:
+                </p>
+                <ul class="legal-list">
+                    <li>
+                        <strong>Строго необходимые:</strong> Критически важны для функционирования. Позволяют безопасно перемещаться по страницам <strong><?= $domainTitle ?></strong>.
+                    </li>
+                    <li>
+                        <strong>Аналитические:</strong> Сбор анонимной информации о том, как посетители используют наш ресурс для карьерного роста.
+                    </li>
+                    <li>
+                        <strong>Функциональные:</strong> Позволяют запоминать ваш выбор для персонализации стратегий апгрейда.
+                    </li>
+                    <li>
+                        <strong>Маркетинговые:</strong> Используются для доставки предложений, соответствующих вашим профессиональным интересам в странах ЕС.
+                    </li>
+                </ul>
 
-            <h2>Зачем мы используем файлы cookie?</h2>
-            <p>Основные цели использования файлов cookie на сайте <strong><?= $domainTitle ?></strong>:</p>
-            <ul>
-                <li>Обеспечение стабильной и безопасной работы сайта.</li>
-                <li>Анализ пользовательского поведения для оптимизации структуры сайта.</li>
-                <li>Персонализация контента и настроек для удобства пользователей в Европе.</li>
-                <li>Предоставление релевантных маркетинговых и рекламных материалов.</li>
-            </ul>
+                <h2>Зачем мы используем файлы cookie?</h2>
+                <ul class="legal-list">
+                    <li>Обеспечение стабильной работы передовой цифровой инфраструктуры.</li>
+                    <li>Анализ поведения пользователей для оптимизации карьерных консультаций.</li>
+                    <li>Персонализация контента для аудитории в Великобритании и Европе.</li>
+                    <li>Предоставление экспертной поддержки и релевантных материалов.</li>
+                </ul>
 
-            <h2>Ваш выбор и как управлять файлами cookie</h2>
-            <p>
-                Вы имеете полный контроль над файлами cookie. Вы можете в любой
-                момент изменить свои настройки в браузере. Однако, обратите
-                внимание: отключение строго необходимых cookie может привести к
-                некорректной работе некоторых функций нашего сайта.
-            </p>
+                <h2>Ваш выбор и управление</h2>
+                <p>
+                    Вы имеете полный контроль над файлами cookie. Вы можете в любой
+                    момент изменить настройки в браузере. Однако, обратите внимание: 
+                    отключение строго необходимых cookie может привести к ограничению доступа 
+                    к некоторым функциям платформы.
+                </p>
 
-            <h2>Файлы cookie третьих сторон</h2>
-            <p>
-                На некоторых страницах <strong><?= $domainTitle ?></strong> мы можем использовать сервисы
-                сторонних компаний, например, Google Analytics или Three.js для визуализаций. 
-                Мы рекомендуем вам ознакомиться с их политиками конфиденциальности.
-            </p>
+                <h2>Сервисы третьих сторон</h2>
+                <p>
+                    Мы используем проверенных партнеров, таких как Google Analytics и библиотеки визуализации (например, Three.js), 
+                    чтобы предоставлять решения, которые меняют правила игры. Рекомендуем ознакомиться с их политиками конфиденциальности.
+                </p>
 
-            <h2>Обновления настоящей политики</h2>
-            <p>
-                Мы можем время от времени обновлять эту Политику, чтобы отразить изменения в технологиях или
-                законодательстве. Продолжение использования нашего сайта будет означать ваше согласие с ними.
-            </p>
-
-            <h2>Контактная информация</h2>
-            <p>
-                Если у вас возникли какие-либо вопросы касательно нашей политики
-                использования файлов cookie на <strong><?= $domainTitle ?></strong>, пожалуйста, свяжитесь с нами:
-                <br><br>
-                Email: <a href="mailto:hello@<?= $fullDomain ?>">hello@<?= $fullDomain ?></a><br>
-                Телефон: <a href="tel:+390697639457">+390697639457</a><br>
-                Адрес: Kurfürstendamm 21, 10719 Berlin, Germany
-            </p>
+                <div class="contact-info-block">
+                    <h2>Контактная информация</h2>
+                    <p>
+                        Если у вас возникли вопросы касательно данной политики на <strong><?= $domainTitle ?></strong>, свяжитесь с нами:
+                    </p>
+                    <ul class="contact-data">
+                        <li>
+                            <strong>Email:</strong> 
+                            <a href="mailto:hello@<?= $fullDomain ?>" class="text-gradient">hello@<?= $fullDomain ?></a>
+                        </li>
+                        <li>
+                            <strong>Телефон:</strong> 
+                            <a href="tel:+442063871916">+44 20 6387 1916</a>
+                        </li>
+                        <li>
+                            <strong>Адрес:</strong> 42-44 Bishopsgate, London EC2N 4AH, United Kingdom
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </section>
 </main>
 
-
-
-
-     <footer class="footer">
+    <footer class="footer">
         <div class="container footer__grid">
             <div class="footer__col">
-                <a href="./#hero" class="logo footer__logo">
-                    <span class="logo__icon"></span>
-                    <span class="logo__text">
-                        <?= $domainTitle ?>
-                    </span>
+                <a href="./#hero" class="logo logo--footer">
+                    <span class="logo__dot"></span>
+                    <span class="logo__text"><?= $domainTitle ?></span>
                 </a>
-                <p class="footer__description">Технологии нового поколения для вашего бизнеса. Переосмыслите подход к
-                    развитию вместе с экспертной поддержкой.</p>
+                <p class="footer__description">
+                    Технологии нового поколения для вашего профессионального восхождения. Переосмыслите подход к развитию вместе с нами.
+                </p>
             </div>
 
             <div class="footer__col">
                 <h4 class="footer__title">Навигация</h4>
                 <ul class="footer__links">
                     <li><a href="./#hero">Главная</a></li>
-                    <li><a href="./#strategies">Стратегии</a></li>
-                    <li><a href="./#expertise">Экспертиза</a></li>
-                    <li><a href="./#insights">Инсайты</a></li>
+                    <li><a href="./#strategies">Стратегии роста</a></li>
+                    <li><a href="./#ai-tools">AI-инструменты</a></li>
+                    <li><a href="./#blog">Статьи</a></li>
                 </ul>
             </div>
 
@@ -199,46 +184,48 @@ $domainTitle = ucwords(str_replace('-', ' ', $domainSlug));
 
             <div class="footer__col">
                 <h4 class="footer__title">Контакты</h4>
-                <ul class="footer__contact">
-                    <li><i data-lucide="phone" class="icon-sm"></i> +390697639457</li>
-                    <li><i data-lucide="mail" class="icon-sm"></i> hello@
-                        <?= $fullDomain ?>
+                <ul class="footer__contact-info">
+                    <li>
+                        <i data-lucide="map-pin"></i>
+                        <span>42-44 Bishopsgate, London EC2N 4AH, United Kingdom</span>
                     </li>
-                    <li><i data-lucide="map-pin" class="icon-sm"></i> Kurfürstendamm 21, 10719 Berlin, Germany</li>
+                    <li>
+                        <i data-lucide="phone"></i>
+                        <a href="tel:+442063871916">+44 20 6387 1916</a>
+                    </li>
+                    <li>
+                        <i data-lucide="mail"></i>
+                        <a href="mailto:hello@<?= $fullDomain ?>">hello@<?= $fullDomain ?></a>
+                    </li>
                 </ul>
             </div>
         </div>
+        
         <div class="container footer__bottom">
-            <p>&copy; 2026
-                <?= $domainTitle ?>. Все права защищены. Предложение активно только в странах ЕС.
-            </p>
+            <p>&copy; <?= date('Y') ?> <?= $domainTitle ?>. Платформа уже доступна в Европе.</p>
         </div>
     </footer>
-<div class="mobile-menu">
-    <button class="mobile-menu__close"><i data-lucide="x"></i></button>
-    <ul class="mobile-menu__list">
-        <li><a href="./#hero" class="mobile-menu__link">Главная</a></li>
-        <li><a href="./#strategies" class="mobile-menu__link">Стратегии</a></li>
-        <li><a href="./#expertise" class="mobile-menu__link">Экспертиза</a></li>
-        <li><a href="./#insights" class="mobile-menu__link">Инсайты</a></li>
-        <li><a href="./#reviews" class="mobile-menu__link">Отзывы</a></li>
-        <li><a href="./#contact" class="btn btn--primary">Связаться</a></li>
-    </ul>
-</div>
-
-<div id="cookie-popup" class="cookie-popup">
-    <div class="cookie-popup__content">
-        <p>Этот сайт использует cookies для улучшения работы. Подробнее — в нашей <a href="./cookies.php">Cookie
-                политике</a>.</p>
-        <button id="cookie-accept" class="btn btn--accent-sm">Принять</button>
+            
+    <div class="mobile-menu" id="mobile-overlay">
+        <button class="mobile-menu__close" id="close-menu"><i data-lucide="x"></i></button>
+        <nav class="mobile-nav">
+            <a href="./#hero" class="mobile-link">Главная</a>
+            <a href="./#strategies" class="mobile-link">Стратегии</a>
+            <a href="./#ai-tools" class="mobile-link">AI-Инструменты</a>
+            <a href="./#mentoring" class="mobile-link">Менторинг</a>
+            <a href="./#blog" class="mobile-link">Блог</a>
+            <a href="./#contact" class="mobile-link btn btn--primary">Запросить доступ</a>
+        </nav>
     </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script type="module" src="script.js"></script>    
- 
     
+    <div id="cookie-popup" class="cookie-popup">
+        <p>Этот сайт использует cookies для улучшения работы. Подробнее — в нашей <a href="./cookies.php">Cookie политике</a>.</p>
+        <button id="accept-cookies" class="btn btn--primary">Принять</button>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
 </body>
-
 </html>

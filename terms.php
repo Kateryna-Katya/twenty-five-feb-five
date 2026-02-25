@@ -13,184 +13,149 @@ $domainTitle = ucwords(str_replace('-', ' ', $domainSlug));
 ?>
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <?= $domainTitle ?> — Экспертный консалтинг и стратегии роста
-    </title>
-<link rel="icon"
-    href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23635BFF;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%230A2540;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 16H9L12 6L18 26L21 16H28' stroke='url(%23grad)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='16' r='3' fill='%23635BFF' /%3E%3C/svg%3E"
-    type="image/svg+xml">
-
+    <title><?= $domainTitle ?> — Карьерный апгрейд и инновационные стратегии роста</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%23FF7043'/><stop offset='100%' style='stop-color:%237E57C2'/></linearGradient></defs><rect x='4' y='18' width='6' height='10' rx='2' fill='url(%23g)'/><rect x='13' y='12' width='6' height='16' rx='2' fill='url(%23g)'/><rect x='22' y='4' width='6' height='24' rx='2' fill='url(%23g)'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Manrope:wght@500;800&display=swap"
-        rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+
+    <canvas id="hero-canvas"></canvas>
 
     <header class="header">
         <div class="container header__container">
             <a href="./#hero" class="logo">
-                <span class="logo__icon"></span>
-                <span class="logo__text">
-                    <?= $domainTitle ?>
-                </span>
+                <span class="logo__dot"></span>
+                <span class="logo__text"><?= $domainTitle ?></span>
             </a>
-
-            <nav class="nav">
+            
+            <nav class="nav" id="main-nav">
                 <ul class="nav__list">
                     <li><a href="./#hero" class="nav__link">Главная</a></li>
                     <li><a href="./#strategies" class="nav__link">Стратегии</a></li>
-                    <li><a href="./#expertise" class="nav__link">Экспертиза</a></li>
-                    <li><a href="./#insights" class="nav__link">Инсайты</a></li>
-                    <li><a href="./#reviews" class="nav__link">Отзывы</a></li>
+                    <li><a href="./#ai-tools" class="nav__link">AI-Инструменты</a></li>
+                    <li><a href="./#mentoring" class="nav__link">Менторинг</a></li>
+                    <li><a href="./#blog" class="nav__link">Блог</a></li>
                 </ul>
             </nav>
 
-            <a href="./#contact" class="btn btn--outline header__cta">Связаться</a>
-
-            <button class="burger" aria-label="Menu">
-                <span></span>
-            </button>
+            <div class="header__actions">
+                <a href="./#contact" class="btn btn--primary">Связаться</a>
+                <button class="burger" id="burger-menu" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </header>
 
-<main>
+    <main class="legal-page">
     <section class="pages">
         <div class="container">
-            <h1>Условия использования</h1>
+            <div class="hero__badge">
+                <span class="hero__badge-dot"></span>
+                Terms & Conditions
+            </div>
+            
+            <h1 class="section-title">Условия <span class="text-gradient">использования</span></h1>
 
-            <p>
-                Добро пожаловать на сайт <strong><?= $domainTitle ?></strong>! Настоящие Условия использования
-                (далее — «Условия» или «Соглашение») представляют собой юридически
-                обязывающий договор между вами (далее — «Пользователь») и <strong><?= $domainTitle ?></strong>
-                (далее — «Компания», «мы», «нас»). Пожалуйста, внимательно
-                ознакомьтесь с ними. Используя наш сайт и любые связанные с ним
-                услуги, вы подтверждаете свое полное и безоговорочное согласие с
-                данными Условиями. Если вы не согласны, вы должны немедленно
-                прекратить использование сайта.
-            </p>
+            <div class="legal-content">
+                <div class="strategy-card" style="margin-bottom: 40px; border-left: 4px solid var(--color-purple);">
+                    <p class="lead-text" style="margin-bottom: 0;">
+                        Добро пожаловать на <strong><?= $domainTitle ?></strong>! Настоящие Условия использования
+                        представляют собой юридически обязывающий договор между вами и платформой <strong><?= $domainTitle ?></strong>.
+                        Используя наш ресурс, вы подтверждаете свое полное согласие с данными правилами, действующими на территории Англии и ЕС.
+                    </p>
+                </div>
 
-            <h2>1. Предмет Соглашения</h2>
-            <p>
-                Компания предоставляет Пользователю доступ к использованию сайта
-                <strong><?= $fullDomain ?></strong> и его функционала, включая, но не ограничиваясь: доступ к
-                инновационным материалам, статьям в блоге, экспертным консультациям и другим инструментам 
-                развития (далее — «Услуги»). Настоящее Соглашение регулирует все аспекты
-                взаимодействия Пользователя с платформой.
-            </p>
+                <div class="legal-section" style="margin-bottom: 40px;">
+                    <h2>1. Предмет Соглашения</h2>
+                    <p>
+                        Компания предоставляет Пользователю доступ к передовой цифровой инфраструктуре сайта
+                        <strong><?= $fullDomain ?></strong>, включая: доступ к инновационным материалам, 
+                        аналитическим статьям, AI-инструментам для карьерного роста и программам экспертного менторинга.
+                    </p>
+                </div>
 
-            <h2>2. Обязанности и права Пользователя</h2>
-            <p>
-                Вы обязуетесь использовать сайт исключительно в законных и личных
-                некоммерческих целях. При использовании платформы <strong><?= $domainTitle ?></strong>
-                <strong>запрещается</strong>:
-            </p>
-            <ul>
-                <li>
-                    Публиковать, передавать или распространять любую информацию,
-                    которая является незаконной, вредоносной, клеветнической,
-                    нарушает авторские права или разжигает ненависть.
-                </li>
-                <li>
-                    Предпринимать любые действия, которые могут нарушить нормальную
-                    работу сайта, его безопасность или привести к перегрузке
-                    цифровой инфраструктуры <strong><?= $domainTitle ?></strong>.
-                </li>
-                <li>
-                    Использовать автоматизированные скрипты (ботов) для сбора
-                    информации или иного взаимодействия с сайтом без нашего
-                    предварительного письменного разрешения.
-                </li>
-                <li>
-                    Выдавать себя за другое лицо или предоставлять недостоверную
-                    информацию о себе при регистрации на консультацию.
-                </li>
-            </ul>
+                <div class="legal-section" style="margin-bottom: 40px;">
+                    <h2>2. Обязанности и права Пользователя</h2>
+                    <p>При использовании платформы <strong><?= $domainTitle ?></strong> запрещается:</p>
+                    <ul class="legal-list">
+                        <li>Публиковать информацию, которая может нарушить права третьих лиц в Великобритании и ЕС.</li>
+                        <li>Предпринимать действия, направленные на нарушение безопасности или стабильности работы <strong><?= $fullDomain ?></strong>.</li>
+                        <li>Использовать автоматизированные системы для сбора данных без официального разрешения.</li>
+                        <li>Предоставлять ложные сведения при регистрации на бесплатную консультацию.</li>
+                    </ul>
+                </div>
 
-            <h2>3. Интеллектуальная собственность</h2>
-            <p>
-                Весь контент, размещенный на сайте <strong><?= $fullDomain ?></strong>, включая тексты, графику,
-                изображения, видео, логотипы и программный код (далее — «Контент»), является объектом интеллектуальной
-                собственности Компании или ее партнеров. Вам предоставляется ограниченная
-                лицензия на доступ и использование Контента в личных целях для профессионального развития. 
-                Любое копирование, воспроизведение или распространение Контента без предварительного 
-                письменного разрешения правообладателя строго запрещено.
-            </p>
+                <div class="bento-item" style="margin-bottom: 40px; border-color: var(--color-carrot);">
+                    <div style="display: flex; align-items: flex-start; gap: 20px;">
+                        <i data-lucide="copyright" style="color: var(--color-carrot); flex-shrink: 0; width: 32px; height: 32px;"></i>
+                        <div>
+                            <h2 style="margin-top: 0; margin-bottom: 15px;">3. Интеллектуальная собственность</h2>
+                            <p style="margin-bottom: 0; font-size: 0.95rem;">
+                                Весь контент на <strong><?= $fullDomain ?></strong> — включая тексты, код, графику и уникальные методологии — является собственностью Компании. 
+                                Вам предоставляется ограниченная лицензия для личного использования в целях построения карьеры. Любое копирование без согласия <strong><?= $domainTitle ?></strong> запрещено.
+                            </p>
+                        </div>
+                    </div>
+                </div>
 
-            <h2>4. Ограничение ответственности и отказ от гарантий</h2>
-            <p>
-                Услуги и все материалы на сайте предоставляются по принципу «как
-                есть» (as is). Мы не даем никаких гарантий, что сайт будет работать бесперебойно, 
-                без ошибок или что его контент является абсолютно точным в контексте динамически 
-                меняющегося рынка в Германии и странах ЕС.
-            </p>
-            <p>
-                Компания не несет ответственности за любые прямые или косвенные
-                убытки, которые могут возникнуть у Пользователя в результате использования 
-                или невозможности использования платформы <strong><?= $domainTitle ?></strong>. 
-                Это также относится к любому контенту сторонних ресурсов, ссылки на которые 
-                могут быть размещены на нашем сайте.
-            </p>
+                <div class="legal-section" style="margin-bottom: 40px;">
+                    <h2>4. Ограничение ответственности</h2>
+                    <div class="warning-block" style="background: rgba(255, 112, 67, 0.05); padding: 25px; border-radius: 16px; border-right: 4px solid var(--color-carrot);">
+                        <p style="margin-bottom: 0;">
+                            Услуги предоставляются по принципу <strong>«как есть» (as is)</strong>. Мы не несем ответственности за косвенные убытки или решения, принятые вами на основе материалов блога. Индивидуальный успех зависит от рыночных факторов и ваших личных усилий.
+                        </p>
+                    </div>
+                </div>
 
-            <h2>5. Изменения в Условиях использования</h2>
-            <p>
-                Мы оставляем за собой право в любое время изменять или дополнять настоящие Условия. 
-                Все изменения вступают в силу с момента их публикации на этой странице. 
-                Ваше дальнейшее использование сайта <strong><?= $fullDomain ?></strong> после внесения 
-                изменений означает ваше автоматическое согласие с новой редакцией Условий.
-            </p>
+                <div class="legal-section" style="margin-bottom: 50px;">
+                    <h2>5. Разрешение споров</h2>
+                    <p>
+                        Все споры стороны будут стремиться разрешить путем конструктивных переговоров согласно принципам экспертной поддержки. 
+                        В случае невозможности мирного решения, споры подлежат рассмотрению в соответствии с законодательством Великобритании по месту регистрации Оператора в Лондоне.
+                    </p>
+                </div>
 
-            <h2>6. Разрешение споров</h2>
-            <p>
-                Все споры и разногласия стороны будут стремиться разрешить путем конструктивных переговоров.
-                В случае если согласие не будет достигнуто, спор подлежит рассмотрению в соответствии 
-                с действующим законодательством по месту регистрации Компании в <strong>Германии</strong>.
-            </p>
-
-            <h2>7. Контактная информация</h2>
-            <p>
-                Если у вас возникли вопросы, связанные с настоящими Условиями,
-                пожалуйста, свяжитесь с нами по электронной почте:
-                <br><br>
-                Email: <a href="mailto:hello@<?= $fullDomain ?>">hello@<?= $fullDomain ?></a><br>
-                Телефон: <a href="tel:+390697639457">+390697639457</a>
-            </p>
+                <div class="contact-info-block" style="text-align: center; border-top: 1px solid var(--color-glass); padding-top: 40px;">
+                    <h2 style="margin-bottom: 15px;">Остались вопросы?</h2>
+                    <p style="margin-bottom: 25px;">Если у вас возникли вопросы по настоящим Условиям, наша команда готова помочь:</p>
+                    <a href="mailto:hello@<?= $fullDomain ?>" class="btn btn--primary">Написать hello@<?= $fullDomain ?></a>
+                    <p style="margin-top: 25px; font-size: 0.85rem; opacity: 0.5;">
+                        Address: 42-44 Bishopsgate, London EC2N 4AH, United Kingdom
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 </main>
 
-
-
-
-     <footer class="footer">
+    <footer class="footer">
         <div class="container footer__grid">
             <div class="footer__col">
-                <a href="./#hero" class="logo footer__logo">
-                    <span class="logo__icon"></span>
-                    <span class="logo__text">
-                        <?= $domainTitle ?>
-                    </span>
+                <a href="./#hero" class="logo logo--footer">
+                    <span class="logo__dot"></span>
+                    <span class="logo__text"><?= $domainTitle ?></span>
                 </a>
-                <p class="footer__description">Технологии нового поколения для вашего бизнеса. Переосмыслите подход к
-                    развитию вместе с экспертной поддержкой.</p>
+                <p class="footer__description">
+                    Технологии нового поколения для вашего профессионального восхождения. Переосмыслите подход к развитию вместе с нами.
+                </p>
             </div>
 
             <div class="footer__col">
                 <h4 class="footer__title">Навигация</h4>
                 <ul class="footer__links">
                     <li><a href="./#hero">Главная</a></li>
-                    <li><a href="./#strategies">Стратегии</a></li>
-                    <li><a href="./#expertise">Экспертиза</a></li>
-                    <li><a href="./#insights">Инсайты</a></li>
+                    <li><a href="./#strategies">Стратегии роста</a></li>
+                    <li><a href="./#ai-tools">AI-инструменты</a></li>
+                    <li><a href="./#blog">Статьи</a></li>
                 </ul>
             </div>
 
@@ -209,46 +174,48 @@ $domainTitle = ucwords(str_replace('-', ' ', $domainSlug));
 
             <div class="footer__col">
                 <h4 class="footer__title">Контакты</h4>
-                <ul class="footer__contact">
-                    <li><i data-lucide="phone" class="icon-sm"></i> +390697639457</li>
-                    <li><i data-lucide="mail" class="icon-sm"></i> hello@
-                        <?= $fullDomain ?>
+                <ul class="footer__contact-info">
+                    <li>
+                        <i data-lucide="map-pin"></i>
+                        <span>42-44 Bishopsgate, London EC2N 4AH, United Kingdom</span>
                     </li>
-                    <li><i data-lucide="map-pin" class="icon-sm"></i> Kurfürstendamm 21, 10719 Berlin, Germany</li>
+                    <li>
+                        <i data-lucide="phone"></i>
+                        <a href="tel:+442063871916">+44 20 6387 1916</a>
+                    </li>
+                    <li>
+                        <i data-lucide="mail"></i>
+                        <a href="mailto:hello@<?= $fullDomain ?>">hello@<?= $fullDomain ?></a>
+                    </li>
                 </ul>
             </div>
         </div>
+        
         <div class="container footer__bottom">
-            <p>&copy; 2026
-                <?= $domainTitle ?>. Все права защищены. Предложение активно только в странах ЕС.
-            </p>
+            <p>&copy; <?= date('Y') ?> <?= $domainTitle ?>. Платформа уже доступна в Европе.</p>
         </div>
     </footer>
-<div class="mobile-menu">
-    <button class="mobile-menu__close"><i data-lucide="x"></i></button>
-    <ul class="mobile-menu__list">
-        <li><a href="./#hero" class="mobile-menu__link">Главная</a></li>
-        <li><a href="./#strategies" class="mobile-menu__link">Стратегии</a></li>
-        <li><a href="./#expertise" class="mobile-menu__link">Экспертиза</a></li>
-        <li><a href="./#insights" class="mobile-menu__link">Инсайты</a></li>
-        <li><a href="./#reviews" class="mobile-menu__link">Отзывы</a></li>
-        <li><a href="./#contact" class="btn btn--primary">Связаться</a></li>
-    </ul>
-</div>
-
-<div id="cookie-popup" class="cookie-popup">
-    <div class="cookie-popup__content">
-        <p>Этот сайт использует cookies для улучшения работы. Подробнее — в нашей <a href="./cookies.php">Cookie
-                политике</a>.</p>
-        <button id="cookie-accept" class="btn btn--accent-sm">Принять</button>
+            
+    <div class="mobile-menu" id="mobile-overlay">
+        <button class="mobile-menu__close" id="close-menu"><i data-lucide="x"></i></button>
+        <nav class="mobile-nav">
+            <a href="./#hero" class="mobile-link">Главная</a>
+            <a href="./#strategies" class="mobile-link">Стратегии</a>
+            <a href="./#ai-tools" class="mobile-link">AI-Инструменты</a>
+            <a href="./#mentoring" class="mobile-link">Менторинг</a>
+            <a href="./#blog" class="mobile-link">Блог</a>
+            <a href="./#contact" class="mobile-link btn btn--primary">Запросить доступ</a>
+        </nav>
     </div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script type="module" src="script.js"></script>    
- 
     
+    <div id="cookie-popup" class="cookie-popup">
+        <p>Этот сайт использует cookies для улучшения работы. Подробнее — в нашей <a href="./cookies.php">Cookie политике</a>.</p>
+        <button id="accept-cookies" class="btn btn--primary">Принять</button>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
 </body>
-
 </html>
